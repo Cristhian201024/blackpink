@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BLACKPINK — The Ultimate Fan Blog</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Raleway:wght@300;400;500;600;700;900&family=Cinzel:wght@400;700;900&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body>
+
+    <!-- ========== PARTÍCULAS DE FONDO ========== -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ========== NAVEGACIÓN ========== -->
+    <nav id="navbar">
+        <div class="nav-logo">
+            <span class="logo-black">BLACK</span><span class="logo-pink">PINK</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#historia">Historia</a></li>
+            <li><a href="#integrantes">Integrantes</a></li>
+            <li><a href="#albumes">Álbumes</a></li>
+            <li><a href="#canciones">Top Songs</a></li>
+            <li><a href="#conciertos">Conciertos</a></li>
+            <li><a href="#carreras">Carreras Solo</a></li>
+        </ul>
+        <button class="nav-hamburger" id="hamburger" aria-label="Menú">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <section id="hero">
+        <div class="hero-content">
+            <p class="hero-sub reveal">YG Entertainment · Seoul, Korea</p>
+            <h1 class="hero-title reveal">
+                <span class="title-black">BLACK</span><span class="title-pink">PINK</span>
+            </h1>
+            <p class="hero-tagline reveal">In Your Area</p>
+            <p class="hero-desc reveal">El grupo de K-Pop más influyente del mundo.<br>Cuatro artistas. Una fuerza
+                imparable.</p>
+            <a href="#historia" class="btn-hero reveal" id="btnDescubrirHistoria">
+                Descubrir su historia
+                <span class="click-hint">🎵 ¡Haz clic para activar la música! 🎵</span>
+            </a>
+        </div>
+
+        <!-- CARRUSEL DE ERAS -->
+        <div class="carousel-wrapper">
+            <div class="carousel" id="carousel">
+                <div class="carousel-slide" data-era="BORN PINK · 2022">
+                    <div class="slide-bg" style="--c1:#1a0010;--c2:#FF2D78;--c3:#0a0a0a;"></div>
+                    <div class="slide-overlay"></div>
+                    <div class="slide-text">
+                        <span class="era-label">2022</span>
+                        <h3>BORN PINK</h3>
+                        <p>Pink Venom · Shut Down · Typa Girl</p>
+                    </div>
+                    <div class="slide-deco">♦</div>
+                </div>
+                <div class="carousel-slide" data-era="THE ALBUM · 2020">
+                    <div class="slide-bg" style="--c1:#0d0020;--c2:#9B00FF;--c3:#FF2D78;"></div>
+                    <div class="slide-overlay"></div>
+                    <div class="slide-text">
+                        <span class="era-label">2020</span>
+                        <h3>THE ALBUM</h3>
+                        <p>How You Like That · Lovesick Girls · Pretty Savage</p>
+                    </div>
+                    <div class="slide-deco">♦</div>
+                </div>
+                <div class="carousel-slide" data-era="KILL THIS LOVE · 2019">
+                    <div class="slide-bg" style="--c1:#1a0000;--c2:#FF0000;--c3:#CC0055;"></div>
+                    <div class="slide-overlay"></div>
+                    <div class="slide-text">
+                        <span class="era-label">2019</span>
+                        <h3>KILL THIS LOVE</h3>
+                        <p>Kill This Love · Don't Know What To Do · Kick It</p>
+                    </div>
+                    <div class="slide-deco">♦</div>
+                </div>
+                <div class="carousel-slide" data-era="DDU-DU DDU-DU · 2018">
+                    <div class="slide-bg" style="--c1:#000a1a;--c2:#0077FF;--c3:#FF2D78;"></div>
+                    <div class="slide-overlay"></div>
+                    <div class="slide-text">
+                        <span class="era-label">2018</span>
+                        <h3>DDU-DU DDU-DU</h3>
+                        <p>DDU-DU DDU-DU · Forever Young · Really</p>
+                    </div>
+                    <div class="slide-deco">♦</div>
+                </div>
+                <div class="carousel-slide" data-era="SQUARE ONE · 2016">
+                    <div class="slide-bg" style="--c1:#0a0a0a;--c2:#FFD700;--c3:#FF2D78;"></div>
+                    <div class="slide-overlay"></div>
+                    <div class="slide-text">
+                        <span class="era-label">2016</span>
+                        <h3>SQUARE ONE</h3>
+                        <p>Boombayah · Whistle · Playing With Fire</p>
+                    </div>
+                    <div class="slide-deco">♦</div>
+                </div>
+            </div>
+            <button class="carousel-btn prev" id="prev-btn">&#8249;</button>
+            <button class="carousel-btn next" id="next-btn">&#8250;</button>
+            <div class="carousel-dots" id="carousel-dots"></div>
+        </div>
+    </section>
+
+    <!-- ========== HISTORIA ========== -->
+    <section id="historia" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">Desde 2016</span>
+                <h2 class="section-title">Historia de la Banda</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="historia-grid">
+                <div class="historia-text reveal">
+                    <p>BLACKPINK debutó el <strong>8 de agosto de 2016</strong> bajo el sello <strong>YG
+                            Entertainment</strong>, lanzando simultáneamente sus dos primeros sencillos:
+                        <em>"Boombayah"</em> y <em>"Whistle"</em>. Desde su primer día, el grupo rompió récords en Melon
+                        y YouTube, marcando el inicio de una era sin precedentes en el K-Pop.</p>
+                    <p>Formado por cuatro integrantes —Jisoo, Jennie, Rosé y Lisa— el grupo fue concebido para ser un
+                        proyecto global desde su concepción. YG tardó años en perfeccionar su formación, con las
+                        integrantes entrenando entre 4 y 6 años antes de debutar.</p>
+                    <p>En 2019 se convirtieron en las primeras artistas de K-Pop en actuar en
+                        <strong>Coachella</strong>. En 2020 lanzaron su primer álbum completo <em>"THE ALBUM"</em>, que
+                        debutó en el #2 del Billboard 200. Para 2022, su world tour <em>"Born Pink"</em> se convirtió en
+                        la gira más exitosa de un grupo femenino en la historia.</p>
+                </div>
+                <div class="historia-timeline reveal">
+                    <div class="timeline-item">
+                        <span class="t-year">2016</span>
+                        <div class="t-content"><strong>Debut oficial</strong> con "Boombayah" y "Whistle"</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="t-year">2017</span>
+                        <div class="t-content">Lanzamiento de <strong>"As If It's Your Last"</strong></div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="t-year">2018</span>
+                        <div class="t-content"><strong>DDU-DU DDU-DU</strong> rompe récords en YouTube</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="t-year">2019</span>
+                        <div class="t-content">Primera actuación en <strong>Coachella</strong></div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="t-year">2020</span>
+                        <div class="t-content">Primer álbum completo: <strong>"THE ALBUM"</strong></div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="t-year">2022</span>
+                        <div class="t-content"><strong>Born Pink</strong> — World Tour histórica</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="t-year">2024</span>
+                        <div class="t-content">Renovación de contrato con YG · Nuevo capítulo</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== INTEGRANTES ========== -->
+    <section id="integrantes" class="section section-dark">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">Las cuatro</span>
+                <h2 class="section-title">Integrantes</h2>
+                <div class="title-line"></div>
+                <p class="section-desc">Selecciona una integrante para conocer su historia</p>
+            </div>
+
+            <!-- SELECTOR DE INTEGRANTE -->
+            <div class="member-selector reveal">
+                <button class="member-tab active" data-member="jisoo">
+                    <div class="member-avatar" style="--color:#FF69B4">
+                        <span>J</span>
+                    </div>
+                    <span>Jisoo</span>
+                </button>
+                <button class="member-tab" data-member="jennie">
+                    <div class="member-avatar" style="--color:#FF2D78">
+                        <span>J</span>
+                    </div>
+                    <span>Jennie</span>
+                </button>
+                <button class="member-tab" data-member="rose">
+                    <div class="member-avatar" style="--color:#FF9EC2">
+                        <span>R</span>
+                    </div>
+                    <span>Rosé</span>
+                </button>
+                <button class="member-tab" data-member="lisa">
+                    <div class="member-avatar" style="--color:#FFD700">
+                        <span>L</span>
+                    </div>
+                    <span>Lisa</span>
+                </button>
+            </div>
+
+            <!-- CONTENIDO DE INTEGRANTE -->
+            <div class="member-content" id="member-content">
+
+                <!-- JISOO -->
+                <div class="member-bio active" id="bio-jisoo">
+                    <div class="bio-card">
+                        <div class="bio-avatar-large" style="--color:#FF69B4;--color2:#FF2D78;">
+                            <span class="bio-initial">J</span>
+                            <div class="bio-rings"></div>
+                        </div>
+                        <div class="bio-info">
+                            <div class="bio-badge">Vocal Principal · Líder Visual</div>
+                            <h3 class="bio-name">Kim Ji-soo</h3>
+                            <p class="bio-romanized">JISOO</p>
+                            <div class="bio-stats">
+                                <div class="stat"><span class="stat-label">Nacimiento</span><span class="stat-val">3
+                                        Enero 1995</span></div>
+                                <div class="stat"><span class="stat-label">Origen</span><span class="stat-val">Gunpo,
+                                        Corea del Sur</span></div>
+                                <div class="stat"><span class="stat-label">Años entrenando</span><span
+                                        class="stat-val">4 años</span></div>
+                            </div>
+                            <p class="bio-story">Kim Ji-soo, nacida el 3 de enero de 1995 en Gunpo, Gyeonggi-do, es la
+                                mayor de las cuatro integrantes de BLACKPINK. Ingresó a YG Entertainment en 2011 y fue
+                                la última en ser anunciada como parte del grupo antes del debut.</p>
+                            <p class="bio-story">Jisoo es reconocida como la <em>visual</em> del grupo —un rol que en
+                                K-Pop reconoce al miembro con las facciones más ideales según los estándares de la
+                                industria— y como la voz más suave y melódica del grupo. Su presencia en pantalla la
+                                llevó a protagonizar la exitosa serie de Disney+ <strong>"Snowdrop"</strong>
+                                (2021-2022).</p>
+                            <p class="bio-story">En 2023 debutó como solista con el EP <strong>"ME"</strong> y el
+                                sencillo <em>"Flower"</em>, que conquistó las listas de K-Pop mundiales. Es conocida por
+                                su carisma espontáneo, su amor por la moda y su sentido del humor genuino que la han
+                                convertido en un ícono también en redes sociales.</p>
+                            <div class="bio-tags">
+                                <span>#Flower</span><span>#Snowdrop</span><span>#Visual</span><span>#MeEP</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- JENNIE -->
+                <div class="member-bio" id="bio-jennie">
+                    <div class="bio-card">
+                        <div class="bio-avatar-large" style="--color:#FF2D78;--color2:#CC0055;">
+                            <span class="bio-initial">J</span>
+                            <div class="bio-rings"></div>
+                        </div>
+                        <div class="bio-info">
+                            <div class="bio-badge">Rapera Principal · Vocal</div>
+                            <h3 class="bio-name">Jennie Kim</h3>
+                            <p class="bio-romanized">JENNIE</p>
+                            <div class="bio-stats">
+                                <div class="stat"><span class="stat-label">Nacimiento</span><span class="stat-val">16
+                                        Enero 1996</span></div>
+                                <div class="stat"><span class="stat-label">Origen</span><span class="stat-val">Seúl,
+                                        Corea del Sur</span></div>
+                                <div class="stat"><span class="stat-label">Idiomas</span><span class="stat-val">Coreano,
+                                        Inglés, Japonés</span></div>
+                            </div>
+                            <p class="bio-story">Jennie Kim, nacida el 16 de enero de 1996 en Seúl, vivió parte de su
+                                adolescencia en Nueva Zelanda, lo que le otorgó un dominio del inglés casi nativo y una
+                                perspectiva multicultural que se refleja en su arte.</p>
+                            <p class="bio-story">Es la primera integrante de BLACKPINK en debutar como solista: en
+                                noviembre de 2018 lanzó <strong>"SOLO"</strong>, que dominó las listas surcoreanas
+                                durante semanas. Su estilo —una mezcla de alta costura y street wear— la convirtió en
+                                musa de marcas como <em>Chanel</em>, de la que fue embajadora global.</p>
+                            <p class="bio-story">En 2025 lanzó su debut en álbum completo <strong>"Ruby"</strong>,
+                                consolidándose como una de las artistas más influyentes del pop asiático. También ha
+                                incursionado en la actuación y es co-fundadora de la productora OA (Odd Atelier),
+                                mostrando su visión empresarial.</p>
+                            <div class="bio-tags">
+                                <span>#SOLO</span><span>#Ruby</span><span>#Chanel</span><span>#HumanChanel</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ROSÉ -->
+                <div class="member-bio" id="bio-rose">
+                    <div class="bio-card">
+                        <div class="bio-avatar-large" style="--color:#FF9EC2;--color2:#FF69B4;">
+                            <span class="bio-initial">R</span>
+                            <div class="bio-rings"></div>
+                        </div>
+                        <div class="bio-info">
+                            <div class="bio-badge">Vocal Principal · Guitarra</div>
+                            <h3 class="bio-name">Park Chaeyoung</h3>
+                            <p class="bio-romanized">ROSÉ</p>
+                            <div class="bio-stats">
+                                <div class="stat"><span class="stat-label">Nacimiento</span><span class="stat-val">11
+                                        Feb 1997</span></div>
+                                <div class="stat"><span class="stat-label">Origen</span><span class="stat-val">Auckland,
+                                        Nueva Zelanda</span></div>
+                                <div class="stat"><span class="stat-label">Habilidades</span><span
+                                        class="stat-val">Canto, Guitarra, Piano</span></div>
+                            </div>
+                            <p class="bio-story">Park Chaeyoung, conocida artísticamente como Rosé, nació el 11 de
+                                febrero de 1997 en Auckland, Nueva Zelanda, y creció en Melbourne, Australia. Su voz es
+                                reconocida mundialmente por su timbre etéreo y su capacidad para transmitir emoción
+                                pura.</p>
+                            <p class="bio-story">En marzo de 2021 debutó como solista con el single <strong>"On The
+                                    Ground"</strong>, alcanzando el número uno en 15 países. También lanzó la
+                                melancólica <em>"Gone"</em> en el mismo EP, mostrando una faceta más íntima y acústica.
+                            </p>
+                            <p class="bio-story">En 2024 lanzó su debut en álbum completo <strong>"rosie"</strong>, que
+                                fue aclamado por la crítica y consagró su voz como una de las más distintivas del pop
+                                contemporáneo. Es embajadora global de <em>Saint Laurent (YSL)</em> y ha desfilado en
+                                semanas de la moda en París.</p>
+                            <div class="bio-tags">
+                                <span>#OnTheGround</span><span>#rosie</span><span>#YSL</span><span>#Acoustic</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LISA -->
+                <div class="member-bio" id="bio-lisa">
+                    <div class="bio-card">
+                        <div class="bio-avatar-large" style="--color:#FFD700;--color2:#FFA500;">
+                            <span class="bio-initial">L</span>
+                            <div class="bio-rings"></div>
+                        </div>
+                        <div class="bio-info">
+                            <div class="bio-badge">Rapera · Bailarina Principal · Visual</div>
+                            <h3 class="bio-name">Lalisa Manobal</h3>
+                            <p class="bio-romanized">LISA</p>
+                            <div class="bio-stats">
+                                <div class="stat"><span class="stat-label">Nacimiento</span><span class="stat-val">27
+                                        Mar 1997</span></div>
+                                <div class="stat"><span class="stat-label">Origen</span><span class="stat-val">Buriram,
+                                        Tailandia</span></div>
+                                <div class="stat"><span class="stat-label">Idiomas</span><span
+                                        class="stat-val">Tailandés, Coreano, Inglés, Japonés</span></div>
+                            </div>
+                            <p class="bio-story">Lalisa Manobal nació el 27 de marzo de 1997 en Buriram, Tailandia.
+                                Audicionó para YG Entertainment en 2010 a los 13 años, siendo elegida de entre más de
+                                4,000 candidatos. Es la única integrante no coreana del grupo.</p>
+                            <p class="bio-story">Lisa es considerada una de las mejores bailarinas del mundo del K-Pop.
+                                Su versatilidad —hip-hop, popping, waacking— combinada con un carisma escénico
+                                desbordante, la han convertido en un fenómeno viral. En septiembre de 2021 lanzó su
+                                debut solista con los sencillos <strong>"LALISA"</strong> y <strong>"MONEY"</strong>,
+                                rompiendo múltiples récords de YouTube.</p>
+                            <p class="bio-story">Tras finalizar su contrato con YG en 2023, firmó con <em>RCA
+                                    Records</em> en EEUU, convirtiéndose en la primera artista de K-Pop en hacerlo con
+                                un major americano de forma independiente. También es embajadora global de
+                                <em>CELINE</em>.</p>
+                            <div class="bio-tags">
+                                <span>#LALISA</span><span>#MONEY</span><span>#CELINE</span><span>#RCA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /member-content -->
+        </div>
+    </section>
+
+    <!-- ========== ÁLBUMES ========== -->
+    <section id="albumes" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">Discografía</span>
+                <h2 class="section-title">Álbumes y EPs</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="albums-grid">
+                <div class="album-card reveal" style="--accent:#FFD700">
+                    <div class="album-art"
+                        style="background:linear-gradient(135deg,#0a0a0a 0%,#1a1000 50%,#FFD700 150%)">
+                        <span class="album-era">2016</span>
+                    </div>
+                    <div class="album-info">
+                        <h4>SQUARE ONE</h4>
+                        <p class="album-type">EP Debut</p>
+                        <ul class="album-tracks">
+                            <li>Boombayah</li>
+                            <li>Whistle</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="album-card reveal" style="--accent:#FF69B4">
+                    <div class="album-art" style="background:linear-gradient(135deg,#0a0a0a,#1a0010,#FF69B4 150%)">
+                        <span class="album-era">2016</span>
+                    </div>
+                    <div class="album-info">
+                        <h4>SQUARE TWO</h4>
+                        <p class="album-type">EP</p>
+                        <ul class="album-tracks">
+                            <li>Playing With Fire</li>
+                            <li>Stay</li>
+                            <li>Whistle (Acoustic)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="album-card reveal" style="--accent:#FF4F9A">
+                    <div class="album-art" style="background:linear-gradient(135deg,#0a0a0a,#1a0015,#FF4F9A 150%)">
+                        <span class="album-era">2017</span>
+                    </div>
+                    <div class="album-info">
+                        <h4>AS IF IT'S YOUR LAST</h4>
+                        <p class="album-type">Single</p>
+                        <ul class="album-tracks">
+                            <li>As If It's Your Last</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="album-card reveal" style="--accent:#0077FF">
+                    <div class="album-art" style="background:linear-gradient(135deg,#000a1a,#001a30,#0077FF 150%)">
+                        <span class="album-era">2018</span>
+                    </div>
+                    <div class="album-info">
+                        <h4>SQUARE UP</h4>
+                        <p class="album-type">Mini Álbum</p>
+                        <ul class="album-tracks">
+                            <li>DDU-DU DDU-DU</li>
+                            <li>Forever Young</li>
+                            <li>Really</li>
+                            <li>See U Later</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="album-card reveal" style="--accent:#FF0000">
+                    <div class="album-art" style="background:linear-gradient(135deg,#1a0000,#2a0010,#FF0000 150%)">
+                        <span class="album-era">2019</span>
+                    </div>
+                    <div class="album-info">
+                        <h4>KILL THIS LOVE</h4>
+                        <p class="album-type">Mini Álbum</p>
+                        <ul class="album-tracks">
+                            <li>Kill This Love</li>
+                            <li>Don't Know What To Do</li>
+                            <li>Kick It</li>
+                            <li>Hope Not</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="album-card reveal" style="--accent:#9B00FF">
+                    <div class="album-art" style="background:linear-gradient(135deg,#0d0020,#1a0040,#9B00FF 150%)">
+                        <span class="album-era">2020</span>
+                    </div>
+                    <div class="album-info">
+                        <h4>THE ALBUM</h4>
+                        <p class="album-type">1er Álbum Completo</p>
+                        <ul class="album-tracks">
+                            <li>How You Like That</li>
+                            <li>Ice Cream</li>
+                            <li>Lovesick Girls</li>
+                            <li>Pretty Savage</li>
+                            <li>Crazy Over You</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="album-card reveal featured" style="--accent:#FF2D78">
+                    <div class="album-art" style="background:linear-gradient(135deg,#1a0010,#2a0020,#FF2D78 100%)">
+                        <span class="album-era">2022</span>
+                        <span class="featured-badge">Latest</span>
+                    </div>
+                    <div class="album-info">
+                        <h4>BORN PINK</h4>
+                        <p class="album-type">2do Álbum Completo</p>
+                        <ul class="album-tracks">
+                            <li>Pink Venom</li>
+                            <li>Shut Down</li>
+                            <li>Typa Girl</li>
+                            <li>Hard To Love</li>
+                            <li>The Happiest Girl</li>
+                            <li>Tally</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TOP CANCIONES ========== -->
+    <section id="canciones" class="section section-dark">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">Las más escuchadas</span>
+                <h2 class="section-title">Top Canciones</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="songs-list">
+                <div class="song-item reveal" data-rank="01">
+                    <span class="song-rank">01</span>
+                    <div class="song-bar"></div>
+                    <div class="song-info">
+                        <strong>DDU-DU DDU-DU</strong>
+                        <span>Square Up · 2018</span>
+                    </div>
+                    <span class="song-stat">+2.1B views</span>
+                    <div class="song-wave"><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+                <div class="song-item reveal" data-rank="02">
+                    <span class="song-rank">02</span>
+                    <div class="song-bar"></div>
+                    <div class="song-info">
+                        <strong>How You Like That</strong>
+                        <span>The Album · 2020</span>
+                    </div>
+                    <span class="song-stat">+900M streams</span>
+                    <div class="song-wave"><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+                <div class="song-item reveal" data-rank="03">
+                    <span class="song-rank">03</span>
+                    <div class="song-bar"></div>
+                    <div class="song-info">
+                        <strong>Kill This Love</strong>
+                        <span>Kill This Love · 2019</span>
+                    </div>
+                    <span class="song-stat">+1.8B views</span>
+                    <div class="song-wave"><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+                <div class="song-item reveal" data-rank="04">
+                    <span class="song-rank">04</span>
+                    <div class="song-bar"></div>
+                    <div class="song-info">
+                        <strong>Lovesick Girls</strong>
+                        <span>The Album · 2020</span>
+                    </div>
+                    <span class="song-stat">+700M streams</span>
+                    <div class="song-wave"><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+                <div class="song-item reveal" data-rank="05">
+                    <span class="song-rank">05</span>
+                    <div class="song-bar"></div>
+                    <div class="song-info">
+                        <strong>Pink Venom</strong>
+                        <span>Born Pink · 2022</span>
+                    </div>
+                    <span class="song-stat">+500M streams</span>
+                    <div class="song-wave"><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+                <div class="song-item reveal" data-rank="06">
+                    <span class="song-rank">06</span>
+                    <div class="song-bar"></div>
+                    <div class="song-info">
+                        <strong>Boombayah</strong>
+                        <span>Square One · 2016</span>
+                    </div>
+                    <span class="song-stat">+1.5B views</span>
+                    <div class="song-wave"><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+                <div class="song-item reveal" data-rank="07">
+                    <span class="song-rank">07</span>
+                    <div class="song-bar"></div>
+                    <div class="song-info">
+                        <strong>Shut Down</strong>
+                        <span>Born Pink · 2022</span>
+                    </div>
+                    <span class="song-stat">+400M streams</span>
+                    <div class="song-wave"><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+                <div class="song-item reveal" data-rank="08">
+                    <span class="song-rank">08</span>
+                    <div class="song-bar"></div>
+                    <div class="song-info">
+                        <strong>As If It's Your Last</strong>
+                        <span>Sencillo · 2017</span>
+                    </div>
+                    <span class="song-stat">+600M views</span>
+                    <div class="song-wave"><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONCIERTOS ========== -->
+    <section id="conciertos" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">On Tour</span>
+                <h2 class="section-title">Conciertos y Giras</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="concerts-grid">
+                <div class="concert-card reveal">
+                    <div class="concert-year">2018–2019</div>
+                    <h3 class="concert-name">BLACKPINK In Your Area</h3>
+                    <p class="concert-desc">La primera gira mundial de BLACKPINK recorrió Japón, Corea del Sur,
+                        Australia, Europa y Norteamérica. 24 conciertos en 12 ciudades con más de 300,000 asistentes.
+                    </p>
+                    <div class="concert-cities">🇯🇵 Osaka · Tokio &nbsp;|&nbsp; 🇰🇷 Seúl &nbsp;|&nbsp; 🇦🇺 Sydney
+                        &nbsp;|&nbsp; 🇬🇧 Londres</div>
+                </div>
+                <div class="concert-card reveal special">
+                    <div class="concert-year">2019</div>
+                    <h3 class="concert-name">Coachella Festival</h3>
+                    <p class="concert-desc">Actuación histórica en el festival de Coachella, convirtiéndose en el
+                        <strong>primer grupo femenino de K-Pop</strong> en presentarse en el escenario más importante
+                        del mundo occidental.</p>
+                    <div class="concert-cities">🇺🇸 Indio, California</div>
+                    <span class="concert-badge">Hito histórico</span>
+                </div>
+                <div class="concert-card reveal">
+                    <div class="concert-year">2021</div>
+                    <h3 class="concert-name">THE SHOW — Online Concert</h3>
+                    <p class="concert-desc">Concierto en streaming en vivo durante la pandemia, con una producción
+                        visual impresionante. Contó con más de 280,000 espectadores pagos simultáneos de todo el mundo.
+                    </p>
+                    <div class="concert-cities">🌍 Global Online Streaming</div>
+                </div>
+                <div class="concert-card reveal special biggest">
+                    <div class="concert-year">2022–2023</div>
+                    <h3 class="concert-name">BORN PINK World Tour</h3>
+                    <p class="concert-desc">La gira más exitosa de un grupo femenino en la historia de la música. 66
+                        shows en 34 ciudades de 4 continentes. Recaudó más de <strong>$110 millones USD</strong>.
+                        Incluye presentación en el Estadio Santiago Bernabéu de Madrid.</p>
+                    <div class="concert-cities">🇪🇸 Madrid · Barcelona &nbsp;|&nbsp; 🇺🇸 NY · LA &nbsp;|&nbsp; 🇬🇧
+                        Londres &nbsp;|&nbsp; 🇦🇺 Sydney</div>
+                    <span class="concert-badge">Récord histórico</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CARRERAS SOLO ========== -->
+    <section id="carreras" class="section section-dark">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">Fuera de BLACKPINK</span>
+                <h2 class="section-title">Carreras en Solitario</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="solo-grid">
+                <div class="solo-card reveal" style="--accent:#FF69B4">
+                    <div class="solo-header">
+                        <div class="solo-avatar" style="--c:#FF69B4">J</div>
+                        <div>
+                            <h4>JISOO</h4>
+                            <span>Actriz · Solista</span>
+                        </div>
+                    </div>
+                    <div class="solo-milestones">
+                        <div class="milestone">
+                            <span class="m-year">2022</span>
+                            <p><strong>Snowdrop</strong> — Drama Disney+. Protagonista junto a Jung Hae-in. Éxito
+                                internacional.</p>
+                        </div>
+                        <div class="milestone">
+                            <span class="m-year">2023</span>
+                            <p><strong>EP "ME"</strong> con el sencillo <em>"Flower"</em>. #1 en múltiples listas de
+                                K-Pop globales.</p>
+                        </div>
+                    </div>
+                    <div class="solo-brands">Dior · Cartier</div>
+                </div>
+
+                <div class="solo-card reveal" style="--accent:#FF2D78">
+                    <div class="solo-header">
+                        <div class="solo-avatar" style="--c:#FF2D78">J</div>
+                        <div>
+                            <h4>JENNIE</h4>
+                            <span>Solista · Productora</span>
+                        </div>
+                    </div>
+                    <div class="solo-milestones">
+                        <div class="milestone">
+                            <span class="m-year">2018</span>
+                            <p><strong>"SOLO"</strong> — 1er debut solista de BLACKPINK. Dominó listas en Corea.</p>
+                        </div>
+                        <div class="milestone">
+                            <span class="m-year">2024</span>
+                            <p>Aparición en serie <strong>"The Idol"</strong> de HBO con The Weeknd.</p>
+                        </div>
+                        <div class="milestone">
+                            <span class="m-year">2025</span>
+                            <p><strong>Álbum "Ruby"</strong> — Su debut completo con RCA Records. Éxito global.</p>
+                        </div>
+                    </div>
+                    <div class="solo-brands">Chanel · Adidas · Gentle Monster</div>
+                </div>
+
+                <div class="solo-card reveal" style="--accent:#FF9EC2">
+                    <div class="solo-header">
+                        <div class="solo-avatar" style="--c:#FF9EC2">R</div>
+                        <div>
+                            <h4>ROSÉ</h4>
+                            <span>Solista · Multi-instrumentista</span>
+                        </div>
+                    </div>
+                    <div class="solo-milestones">
+                        <div class="milestone">
+                            <span class="m-year">2021</span>
+                            <p><strong>EP "-R-"</strong> con <em>"On The Ground"</em> y <em>"Gone"</em>. Voz etérea que
+                                conquistó el mundo.</p>
+                        </div>
+                        <div class="milestone">
+                            <span class="m-year">2024</span>
+                            <p><strong>Álbum "rosie"</strong> — Aclamado por crítica. Colaboración con Bruno Mars en
+                                <em>"APT."</em></p>
+                        </div>
+                    </div>
+                    <div class="solo-brands">Saint Laurent · Tiffany & Co. · Absolut</div>
+                </div>
+
+                <div class="solo-card reveal" style="--accent:#FFD700">
+                    <div class="solo-header">
+                        <div class="solo-avatar" style="--c:#FFD700">L</div>
+                        <div>
+                            <h4>LISA</h4>
+                            <span>Solista · Bailarina</span>
+                        </div>
+                    </div>
+                    <div class="solo-milestones">
+                        <div class="milestone">
+                            <span class="m-year">2021</span>
+                            <p><strong>"LALISA"</strong> y <strong>"MONEY"</strong> — Rompió el récord de debut solista
+                                de K-Pop en YouTube.</p>
+                        </div>
+                        <div class="milestone">
+                            <span class="m-year">2023</span>
+                            <p>Jueza en <strong>Season 4 de "Street Woman Fighter"</strong>. Firma con RCA Records.</p>
+                        </div>
+                        <div class="milestone">
+                            <span class="m-year">2024</span>
+                            <p>Sencillos <strong>"Rockstar"</strong> y <strong>"New Woman"</strong> (feat. Rosalía).
+                                Éxito internacional.</p>
+                        </div>
+                    </div>
+                    <div class="solo-brands">CELINE · MAC Cosmetics · Bvlgari</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  <!-- ========== REPRODUCTOR SPOTIFY ========== -->
+  <section id="musica" class="section music-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Escúchalas</span>
+        <h2 class="section-title">Music Player</h2>
+        <div class="title-line"></div>
+      </div>
+      <div class="music-container reveal">
+        <p class="music-desc">Escucha a BLACKPINK en Spotify — activa el sonido y disfruta ♪</p>
+        
+        <!-- Contenedor para el reproductor controlable -->
+        <!-- IMPORTANTE: Este div está fuera de la vista inicial pero se carga igual -->
+        <div id="spotify-controlable-container" class="spotify-wrapper" style="min-height: 380px;">
+          <!-- El iframe se creará dinámicamente y se cargará de inmediato -->
+        </div>
+
+        <!-- Álbumes destacados (estos pueden seguir con lazy loading) -->
+        <div class="spotify-albums">
+          <h3 class="albums-title">Álbumes Destacados</h3>
+          <div class="albums-row">
+            <div class="spotify-album-card">
+              <iframe 
+                style="border-radius:12px" 
+                src="https://open.spotify.com/embed/album/7jaSNQUBJbvfbZHLNFKKjT?utm_source=generator&theme=0" 
+                width="100%" 
+                height="152" 
+                frameBorder="0" 
+                allowfullscreen="" 
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                loading="lazy"
+                title="BORN PINK">
+              </iframe>
+            </div>
+            <!-- Los demás álbumes igual... -->
+          </div>
+        </div>
+
+        <div class="music-quick-links">
+          <a href="https://open.spotify.com/artist/41MozSoPIsD1dJM0CLPjZF" target="_blank" class="music-link">🎵 Abrir en Spotify</a>
+          <a href="https://www.youtube.com/@BLACKPINK" target="_blank" class="music-link">▶ Canal de YouTube</a>
+          <a href="https://music.apple.com/artist/blackpink/1101564222" target="_blank" class="music-link">🍎 Apple Music</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="logo-black">BLACK</span><span class="logo-pink">PINK</span>
+            </div>
+            <p class="footer-sub">Fan Blog — Hecho con ♥ para BLINKs de todo el mundo</p>
+            <div class="footer-links">
+                <a href="https://www.youtube.com/@BLACKPINK" target="_blank">YouTube</a>
+                <a href="https://www.instagram.com/blackpinkofficial/" target="_blank">Instagram</a>
+                <a href="https://twitter.com/BLACKPINK" target="_blank">Twitter</a>
+                <a href="https://open.spotify.com/artist/41MozSoPIsD1dJM0CLPjZF" target="_blank">Spotify</a>
+            </div>
+            <p class="footer-copy">© 2024 BLACKPINK Fan Blog · Contenido para propósitos informativos y de admiración
+            </p>
+        </div>
+    </footer>
+
+    <!-- Floating music note button -->
+    <button class="float-music-btn" id="float-music" title="Ir al reproductor">♪</button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
