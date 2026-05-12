@@ -1,8 +1,7 @@
 /* =============================================
-   BLACKPINK FAN BLOG — script.js
-   Includes: Navbar, Carousel, Particles,
-             Member Tabs, Scroll Reveal, Burger
-   ============================================= */
+   BLACKPINK FAN BLOG — script.js (VERSIÓN MEJORADA)
+   Solución: Carga prioritaria y gestión robusta del reproductor
+   ============================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -29,7 +28,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Close menu when clicking a link
   navLinks.querySelectorAll('a').forEach(a => {
     a.addEventListener('click', () => {
       navLinks.classList.remove('open');
@@ -50,7 +48,6 @@ document.addEventListener('DOMContentLoaded', () => {
   let   currentIdx = 0;
   let   autoTimer  = null;
 
-  // Build dots
   slides.forEach((_, i) => {
     const dot = document.createElement('button');
     dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
@@ -61,12 +58,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function goTo(idx) {
     slides[currentIdx].classList.remove('active');
-    dotsWrap.querySelectorAll('.carousel-dot')[currentIdx].classList.remove('active');
-
+    if (dotsWrap.querySelectorAll('.carousel-dot')[currentIdx]) {
+      dotsWrap.querySelectorAll('.carousel-dot')[currentIdx].classList.remove('active');
+    }
     currentIdx = (idx + slides.length) % slides.length;
-
     slides[currentIdx].classList.add('active');
-    dotsWrap.querySelectorAll('.carousel-dot')[currentIdx].classList.add('active');
+    if (dotsWrap.querySelectorAll('.carousel-dot')[currentIdx]) {
+      dotsWrap.querySelectorAll('.carousel-dot')[currentIdx].classList.add('active');
+    }
   }
 
   function startAuto() {
@@ -74,117 +73,113 @@ document.addEventListener('DOMContentLoaded', () => {
     autoTimer = setInterval(() => goTo(currentIdx + 1), 4500);
   }
 
-  prevBtn.addEventListener('click', () => { goTo(currentIdx - 1); startAuto(); });
-  nextBtn.addEventListener('click', () => { goTo(currentIdx + 1); startAuto(); });
+  if (prevBtn && nextBtn) {
+    prevBtn.addEventListener('click', () => { goTo(currentIdx - 1); startAuto(); });
+    nextBtn.addEventListener('click', () => { goTo(currentIdx + 1); startAuto(); });
+  }
 
-  // Touch/swipe support
   let touchStartX = 0;
   const carousel = document.getElementById('carousel');
-  carousel.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
-  carousel.addEventListener('touchend',   e => {
-    const dx = e.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(dx) > 50) { dx < 0 ? goTo(currentIdx + 1) : goTo(currentIdx - 1); startAuto(); }
-  });
+  if (carousel) {
+    carousel.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    carousel.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 50) { dx < 0 ? goTo(currentIdx + 1) : goTo(currentIdx - 1); startAuto(); }
+    });
+  }
 
-  // Initialise first slide & auto-play
-  slides[0].classList.add('active');
+  if (slides[0]) slides[0].classList.add('active');
   startAuto();
 
   /* ============================================
      3. PARTÍCULAS ROSA — canvas
      ============================================ */
   const canvas = document.getElementById('particles-canvas');
-  const ctx    = canvas.getContext('2d');
-  let   W, H;
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let W, H;
 
-  function resize() {
-    W = canvas.width  = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  const COLORS = ['#FF2D78', '#FF69B4', '#FFB3CC', '#FF0066', '#D4AF37', '#CC0055'];
-
-  class Particle {
-    constructor() { this.reset(true); }
-    reset(init) {
-      this.x     = Math.random() * W;
-      this.y     = init ? Math.random() * H : H + 10;
-      this.size  = Math.random() * 2.5 + 0.5;
-      this.speedY = -(Math.random() * 0.6 + 0.2);
-      this.speedX = (Math.random() - 0.5) * 0.4;
-      this.alpha = Math.random() * 0.6 + 0.2;
-      this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
-      this.shape = Math.random() < 0.3 ? 'diamond' : 'circle';
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
     }
-    update() {
-      this.x += this.speedX;
-      this.y += this.speedY;
-      this.alpha -= 0.001;
-      if (this.y < -10 || this.alpha <= 0) this.reset(false);
-    }
-    draw() {
-      ctx.save();
-      ctx.globalAlpha = this.alpha;
-      ctx.fillStyle   = this.color;
-      if (this.shape === 'circle') {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        const s = this.size * 2;
-        ctx.translate(this.x, this.y);
-        ctx.rotate(Math.PI / 4);
-        ctx.fillRect(-s / 2, -s / 2, s, s);
+    resize();
+    window.addEventListener('resize', resize);
+
+    const COLORS = ['#FF2D78', '#FF69B4', '#FFB3CC', '#FF0066', '#D4AF37', '#CC0055'];
+
+    class Particle {
+      constructor() { this.reset(true); }
+      reset(init) {
+        this.x = Math.random() * W;
+        this.y = init ? Math.random() * H : H + 10;
+        this.size = Math.random() * 2.5 + 0.5;
+        this.speedY = -(Math.random() * 0.6 + 0.2);
+        this.speedX = (Math.random() - 0.5) * 0.4;
+        this.alpha = Math.random() * 0.6 + 0.2;
+        this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+        this.shape = Math.random() < 0.3 ? 'diamond' : 'circle';
       }
-      ctx.restore();
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.alpha -= 0.001;
+        if (this.y < -10 || this.alpha <= 0) this.reset(false);
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.fillStyle = this.color;
+        if (this.shape === 'circle') {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          const s = this.size * 2;
+          ctx.translate(this.x, this.y);
+          ctx.rotate(Math.PI / 4);
+          ctx.fillRect(-s / 2, -s / 2, s, s);
+        }
+        ctx.restore();
+      }
     }
-  }
 
-  const particles = Array.from({ length: 90 }, () => new Particle());
+    const particles = Array.from({ length: 90 }, () => new Particle());
 
-  function animateParticles() {
-    ctx.clearRect(0, 0, W, H);
-    particles.forEach(p => { p.update(); p.draw(); });
-    requestAnimationFrame(animateParticles);
+    function animateParticles() {
+      ctx.clearRect(0, 0, W, H);
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
   }
-  animateParticles();
 
   /* ============================================
-     4. SCROLL REVEAL (Intersection Observer)
+     4. SCROLL REVEAL
      ============================================ */
   const revealEls = document.querySelectorAll('.reveal');
-
   const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
+    entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        // Stagger siblings slightly
         const siblings = Array.from(entry.target.parentElement.querySelectorAll('.reveal'));
-        const delay    = siblings.indexOf(entry.target) * 80;
+        const delay = siblings.indexOf(entry.target) * 80;
         setTimeout(() => entry.target.classList.add('visible'), delay);
         revealObserver.unobserve(entry.target);
       }
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
   revealEls.forEach(el => revealObserver.observe(el));
 
   /* ============================================
      5. MEMBER TABS
      ============================================ */
-  const tabs    = document.querySelectorAll('.member-tab');
-  const bios    = document.querySelectorAll('.member-bio');
-
+  const tabs = document.querySelectorAll('.member-tab');
+  const bios = document.querySelectorAll('.member-bio');
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
       const target = tab.dataset.member;
-
-      // Update tabs
       tabs.forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
-
-      // Update bios
       bios.forEach(bio => bio.classList.remove('active'));
       const targetBio = document.getElementById(`bio-${target}`);
       if (targetBio) targetBio.classList.add('active');
@@ -195,57 +190,54 @@ document.addEventListener('DOMContentLoaded', () => {
      6. FLOATING MUSIC BUTTON
      ============================================ */
   const floatBtn = document.getElementById('float-music');
-  floatBtn.addEventListener('click', () => {
-    const musicSection = document.getElementById('musica');
-    musicSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  });
+  if (floatBtn) {
+    floatBtn.addEventListener('click', () => {
+      const musicSection = document.getElementById('musica');
+      if (musicSection) musicSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
 
   /* ============================================
      7. ACTIVE NAV LINK on scroll
      ============================================ */
   const sections = document.querySelectorAll('section[id]');
   const navAnchors = document.querySelectorAll('.nav-links a');
-
   const sectionObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const id = entry.target.getAttribute('id');
         navAnchors.forEach(a => {
-          a.style.color = a.getAttribute('href') === `#${id}`
-            ? 'var(--pink)' : '';
+          a.style.color = a.getAttribute('href') === `#${id}` ? 'var(--pink)' : '';
         });
       }
     });
   }, { threshold: 0.4 });
-
   sections.forEach(s => sectionObserver.observe(s));
 
   /* ============================================
-     8. SONG ITEMS — hover sound wave activation
+     8. SONG ITEMS — hover effect
      ============================================ */
   document.querySelectorAll('.song-item').forEach(item => {
     item.addEventListener('mouseenter', () => {
       const waves = item.querySelectorAll('.song-wave span');
-      waves.forEach((w, i) => {
-        w.style.animationDelay = `${i * 0.08}s`;
-      });
+      waves.forEach((w, i) => { w.style.animationDelay = `${i * 0.08}s`; });
     });
   });
 
   /* ============================================
-     9. PARALLAX HERO subtle effect
+     9. PARALLAX HERO
      ============================================ */
   const heroContent = document.querySelector('.hero-content');
   window.addEventListener('scroll', () => {
     const sy = window.scrollY;
     if (sy < window.innerHeight && heroContent) {
       heroContent.style.transform = `translateY(${sy * 0.18}px)`;
-      heroContent.style.opacity   = `${1 - sy / 500}`;
+      heroContent.style.opacity = `${1 - sy / 500}`;
     }
   });
 
   /* ============================================
-     10. CURSOR GLOW effect
+     10. CURSOR GLOW
      ============================================ */
   const glow = document.createElement('div');
   glow.style.cssText = `
@@ -257,10 +249,9 @@ document.addEventListener('DOMContentLoaded', () => {
     will-change:left,top;
   `;
   document.body.appendChild(glow);
-
   document.addEventListener('mousemove', e => {
     glow.style.left = e.clientX + 'px';
-    glow.style.top  = e.clientY + 'px';
+    glow.style.top = e.clientY + 'px';
   });
 
   /* ============================================
@@ -269,32 +260,26 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.album-card').forEach(card => {
     card.addEventListener('mousemove', e => {
       const rect = card.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width  - 0.5) * 10;
-      const y = ((e.clientY - rect.top)  / rect.height - 0.5) * 10;
+      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+      const y = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
       card.style.transform = `translateY(-6px) rotateX(${-y}deg) rotateY(${x}deg)`;
     });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
   });
 
   /* ============================================
      12. GLITTER burst on click
      ============================================ */
-  document.addEventListener('click', e => {
-    createGlitter(e.clientX, e.clientY);
-  });
-
+  document.addEventListener('click', e => { createGlitter(e.clientX, e.clientY); });
   function createGlitter(cx, cy) {
-    const count  = 8;
-    const colors = ['#FF2D78','#FF69B4','#FFD700','#FF9EC2','#fff'];
+    const count = 8;
+    const colors = ['#FF2D78', '#FF69B4', '#FFD700', '#FF9EC2', '#fff'];
     for (let i = 0; i < count; i++) {
-      const dot   = document.createElement('div');
+      const dot = document.createElement('div');
       const color = colors[Math.floor(Math.random() * colors.length)];
       const angle = (360 / count) * i;
-      const dist  = 40 + Math.random() * 40;
-      const size  = 4 + Math.random() * 4;
-
+      const dist = 40 + Math.random() * 40;
+      const size = 4 + Math.random() * 4;
       dot.style.cssText = `
         position:fixed;pointer-events:none;z-index:9999;
         width:${size}px;height:${size}px;border-radius:50%;
@@ -305,15 +290,13 @@ document.addEventListener('DOMContentLoaded', () => {
         box-shadow:0 0 6px ${color};
       `;
       document.body.appendChild(dot);
-
       requestAnimationFrame(() => {
         const rad = (angle * Math.PI) / 180;
-        dot.style.left    = `${cx + Math.cos(rad) * dist}px`;
-        dot.style.top     = `${cy + Math.sin(rad) * dist}px`;
+        dot.style.left = `${cx + Math.cos(rad) * dist}px`;
+        dot.style.top = `${cy + Math.sin(rad) * dist}px`;
         dot.style.opacity = '0';
         dot.style.transform = 'translate(-50%,-50%) scale(0.2)';
       });
-
       setTimeout(() => dot.remove(), 700);
     }
   }
@@ -323,21 +306,20 @@ document.addEventListener('DOMContentLoaded', () => {
      ============================================ */
   const timelineItems = document.querySelectorAll('.timeline-item');
   const tlObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
+    entries.forEach((entry) => {
       if (entry.isIntersecting) {
         const allItems = document.querySelectorAll('.timeline-item');
         const idx = Array.from(allItems).indexOf(entry.target);
         setTimeout(() => {
-          entry.target.style.opacity   = '1';
+          entry.target.style.opacity = '1';
           entry.target.style.transform = 'translateX(0)';
         }, idx * 120);
         tlObserver.unobserve(entry.target);
       }
     });
   }, { threshold: 0.3 });
-
   timelineItems.forEach(item => {
-    item.style.opacity   = '0';
+    item.style.opacity = '0';
     item.style.transform = 'translateX(-20px)';
     item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
     tlObserver.observe(item);
@@ -351,180 +333,33 @@ document.addEventListener('DOMContentLoaded', () => {
     if (entries.some(e => e.isIntersecting)) {
       songItems.forEach((item, i) => {
         setTimeout(() => {
-          item.style.opacity   = '1';
+          item.style.opacity = '1';
           item.style.transform = 'translateX(0)';
         }, i * 80);
       });
       songObserver.disconnect();
     }
   }, { threshold: 0.1 });
-
   songItems.forEach(item => {
-    item.style.opacity   = '0';
+    item.style.opacity = '0';
     item.style.transform = 'translateX(-30px)';
     item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
   });
-
   if (songItems.length) songObserver.observe(songItems[0]);
 
-  /* ============================================
-     15. Debut year counter animation
-     ============================================ */
-  // Animate any stat-like values on the hero area
-  function animateValue(el, start, end, duration) {
-    let startTime = null;
-    function step(timestamp) {
-      if (!startTime) startTime = timestamp;
-      const progress = Math.min((timestamp - startTime) / duration, 1);
-      el.textContent = Math.floor(progress * (end - start) + start);
-      if (progress < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
+  console.log('%c♦ BLACKPINK IN YOUR AREA ♦', 'color:#FF2D78;font-size:18px;font-weight:bold;font-family:serif;text-shadow:0 0 10px #FF2D78;');
+  console.log('%cFan Blog · Made with ♥ for BLINKs', 'color:#FF9EC2;font-size:12px;');
 
   /* ============================================
-     16. Pink noise texture overlay on header
-     ============================================ */
-  // Already handled via CSS radial gradients and canvas particles
-
-  console.log(
-    '%c♦ BLACKPINK IN YOUR AREA ♦',
-    'color:#FF2D78;font-size:18px;font-weight:bold;font-family:serif;' +
-    'text-shadow:0 0 10px #FF2D78;'
-  );
-  console.log(
-    '%cFan Blog · Made with ♥ for BLINKs',
-    'color:#FF9EC2;font-size:12px;'
-  );
-
-});       /* ============================================
-     0. SPOTIFY AUTOPLAY + CARGA INMEDIATA (VERSIÓN CORREGIDA)
+     15. SPOTIFY AUTOPLAY - VERSIÓN ROBUSTA Y MEJORADA
      ============================================ */
 
   let spotifyController = null;
-  let userHasInteracted = false;
   let playerReady = false;
-  let spotifyInitialized = false;
+  let playerFullyLoaded = false;
+  const playQueue = []; // Cola de reproducción pendiente
 
-  // Cargar el script de la API de Spotify dinámicamente
-  function loadSpotifyAPI() {
-    return new Promise((resolve, reject) => {
-      if (window.SpotifyIframeApi) {
-        resolve(window.SpotifyIframeApi);
-        return;
-      }
-      
-      const script = document.createElement('script');
-      script.src = 'https://open.spotify.com/embed/iframe-api/v1';
-      script.async = true;
-      script.onload = () => {
-        console.log('✅ Spotify API cargada');
-        resolve(window.SpotifyIframeApi);
-      };
-      script.onerror = reject;
-      document.head.appendChild(script);
-    });
-  }
-
-  // Inicializar el reproductor INMEDIATAMENTE (sin esperar scroll)
-  async function initSpotifyPlayerImmediately() {
-    try {
-      await loadSpotifyAPI();
-      
-      const container = document.getElementById('spotify-controlable-container');
-      if (!container) {
-        console.error('❌ No se encontró el contenedor');
-        return;
-      }
-      
-      // Limpiar por si acaso
-      container.innerHTML = '';
-      
-      // Crear un div interno para que Spotify lo use
-      const playerDiv = document.createElement('div');
-      playerDiv.id = 'spotify-player-div';
-      container.appendChild(playerDiv);
-      
-      const options = {
-        uri: 'spotify:playlist:1SMz2n4wzDQyf3aEELihYl', // Tu playlist
-        height: 380,
-        width: '100%'
-      };
-      
-      const callback = (EmbedController) => {
-        spotifyController = EmbedController;
-        playerReady = true;
-        spotifyInitialized = true;
-        console.log('🎵 Spotify Controller listo y cargado inmediatamente');
-        
-        // Si el usuario ya había hecho clic antes de que cargara, reproducir
-        if (userHasInteracted) {
-          console.log('🎵 Usuario ya interactuó, reproduciendo...');
-          try {
-            spotifyController.play();
-          } catch(e) {
-            console.log('Error al reproducir:', e);
-          }
-        }
-      };
-      
-      window.onSpotifyIframeApiReady = (IFrameAPI) => {
-        console.log('🎵 Creando reproductor de Spotify...');
-        IFrameAPI.createController(playerDiv, options, callback);
-      };
-      
-      if (window.SpotifyIframeApi) {
-        window.onSpotifyIframeApiReady(window.SpotifyIframeApi);
-      }
-      
-    } catch (error) {
-      console.error('❌ Error cargando Spotify:', error);
-    }
-  }
-
-  // LLAMAR LA FUNCIÓN INMEDIATAMENTE (apenas cargue la página)
-  // Esto hace que Spotify se cargue en segundo plano sin esperar scroll
-  initSpotifyPlayerImmediately();
-
-  // Función para reproducir
-  function tryToPlayMusic() {
-    userHasInteracted = true;
-    
-    if (spotifyController && playerReady) {
-      console.log('🎵 Reproduciendo música...');
-      try {
-        spotifyController.play();
-        showToast('🎶 ¡Música activada! Disfruta BLACKPINK 🎶');
-      } catch (error) {
-        console.error('Error al reproducir:', error);
-        showToast('🔊 Haz clic en el botón de play en Spotify');
-      }
-    } else if (!spotifyInitialized) {
-      console.log('⏳ Spotify aún inicializando, esperando...');
-      showToast('🎵 Cargando Spotify, espera un momento...');
-      
-      // Esperar hasta que esté listo
-      const waitInterval = setInterval(() => {
-        if (spotifyController && playerReady) {
-          clearInterval(waitInterval);
-          try {
-            spotifyController.play();
-            showToast('🎶 ¡Música activada!');
-            console.log('✅ Reproducción después de espera');
-          } catch(e) {}
-        }
-      }, 200);
-      
-      // Timeout de seguridad
-      setTimeout(() => clearInterval(waitInterval), 5000);
-    } else {
-      console.log('⚠️ Spotify no está listo aún');
-      showToast('🎵 Spotify cargando, intenta de nuevo en un momento');
-    }
-  }
-
-  // Toast flotante
-  function showToast(message) {
+  function showToast(message, isError = false) {
     const oldToasts = document.querySelectorAll('.spotify-toast');
     oldToasts.forEach(t => t.remove());
     
@@ -538,13 +373,13 @@ document.addEventListener('DOMContentLoaded', () => {
       transform: translateX(-50%);
       background: rgba(0,0,0,0.95);
       backdrop-filter: blur(10px);
-      color: var(--pink);
+      color: ${isError ? '#FF9EC2' : 'var(--pink)'};
       padding: 12px 24px;
       border-radius: 40px;
       font-size: 0.85rem;
       font-weight: 600;
       letter-spacing: 0.05em;
-      border: 1px solid var(--pink);
+      border: 1px solid ${isError ? '#FF9EC2' : 'var(--pink)'};
       z-index: 10000;
       white-space: nowrap;
       font-family: var(--font-body);
@@ -558,35 +393,298 @@ document.addEventListener('DOMContentLoaded', () => {
       toast.style.transform = 'translateX(-50%) translateY(20px)';
       toast.style.transition = 'all 0.4s ease';
       setTimeout(() => toast.remove(), 400);
-    }, 3000);
+    }, 3500);
   }
 
-  // Botón "Descubrir su historia"
+  function showLoadingIndicator() {
+    const container = document.getElementById('spotify-controlable-container');
+    if (container && !spotifyController) {
+      container.innerHTML = `
+        <div style="
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          height: 380px;
+          background: rgba(0,0,0,0.5);
+          border-radius: 12px;
+          color: var(--pink);
+          font-family: var(--font-body);
+          border: 1px dashed var(--pink);
+          gap: 1rem;
+        ">
+          <div style="
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255,45,120,0.3);
+            border-top-color: var(--pink);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+          "></div>
+          <div style="font-size: 0.9rem;">🎵 Cargando reproductor Spotify...</div>
+          <style>
+            @keyframes spin {
+              to { transform: rotate(360deg); }
+            }
+          </style>
+        </div>
+      `;
+    }
+  }
+
+  function hideLoadingIndicator() {
+    const container = document.getElementById('spotify-controlable-container');
+    if (container && container.querySelector('[style*="display: flex"]')) {
+      container.innerHTML = '';
+    }
+  }
+
+  // Función para verificar si el iframe está realmente cargado
+  function waitForIframeLoad(iframe) {
+    return new Promise((resolve) => {
+      if (iframe.contentWindow && iframe.contentDocument) {
+        // Esperar a que el iframe esté completamente cargado
+        const checkLoad = setInterval(() => {
+          try {
+            if (iframe.contentDocument.readyState === 'complete') {
+              clearInterval(checkLoad);
+              resolve();
+            }
+          } catch (e) {
+            // Por seguridad de origen cruzado, asumir que está cargado
+            clearInterval(checkLoad);
+            resolve();
+          }
+        }, 100);
+        
+        // Timeout de seguridad
+        setTimeout(() => {
+          clearInterval(checkLoad);
+          resolve();
+        }, 5000);
+      } else {
+        resolve();
+      }
+    });
+  }
+
+  async function initSpotifyPlayer() {
+    try {
+      console.log('🎵 Iniciando carga de Spotify...');
+      showLoadingIndicator();
+
+      // Cargar API de Spotify
+      const loadAPI = () => {
+        return new Promise((resolve, reject) => {
+          if (window.SpotifyIframeApi) {
+            resolve(window.SpotifyIframeApi);
+            return;
+          }
+          const script = document.createElement('script');
+          script.src = 'https://open.spotify.com/embed/iframe-api/v1';
+          script.async = true;
+          script.onload = () => {
+            console.log('✅ API de Spotify cargada');
+            resolve(window.SpotifyIframeApi);
+          };
+          script.onerror = reject;
+          document.head.appendChild(script);
+        });
+      };
+
+      await loadAPI();
+
+      const container = document.getElementById('spotify-controlable-container');
+      if (!container) {
+        console.error('❌ Contenedor no encontrado');
+        return;
+      }
+
+      hideLoadingIndicator();
+
+      const playerDiv = document.createElement('div');
+      playerDiv.id = 'spotify-player-div';
+      container.appendChild(playerDiv);
+
+      const options = {
+        uri: 'spotify:playlist:1SMz2n4wzDQyf3aEELihYl',
+        height: 380,
+        width: '100%'
+      };
+
+      // Crear el controlador
+      const createController = () => {
+        return new Promise((resolve, reject) => {
+          const callback = (EmbedController) => {
+            spotifyController = EmbedController;
+            playerReady = true;
+            console.log('✅ Controlador de Spotify creado');
+            
+            // Esperar a que el iframe interno esté completamente cargado
+            setTimeout(async () => {
+              const iframe = playerDiv.querySelector('iframe');
+              if (iframe) {
+                await waitForIframeLoad(iframe);
+                playerFullyLoaded = true;
+                console.log('✅ Reproductor completamente cargado');
+                
+                // Añadir listener adicional para asegurar que está listo
+                EmbedController.addListener('ready', () => {
+                  console.log('✅ Evento ready de Spotify recibido');
+                  playerFullyLoaded = true;
+                  processPlayQueue();
+                });
+                
+                // Procesar cola de reproducción
+                processPlayQueue();
+                resolve();
+              } else {
+                playerFullyLoaded = true;
+                processPlayQueue();
+                resolve();
+              }
+            }, 1500); // Dar tiempo extra para que el iframe se estabilice
+          };
+
+          window.onSpotifyIframeApiReady = (IFrameAPI) => {
+            console.log('🎵 Creando reproductor Spotify...');
+            try {
+              IFrameAPI.createController(playerDiv, options, callback);
+            } catch (error) {
+              console.error('❌ Error al crear controlador:', error);
+              reject(error);
+            }
+          };
+
+          if (window.SpotifyIframeApi) {
+            window.onSpotifyIframeApiReady(window.SpotifyIframeApi);
+          }
+
+          // Timeout de seguridad
+          setTimeout(() => {
+            if (!playerReady) {
+              reject(new Error('Timeout al crear reproductor'));
+            }
+          }, 10000);
+        });
+      };
+
+      await createController();
+
+    } catch (error) {
+      console.error('❌ Error al inicializar Spotify:', error);
+      hideLoadingIndicator();
+      const container = document.getElementById('spotify-controlable-container');
+      if (container) {
+        container.innerHTML = `
+          <div style="text-align:center;padding:2rem;color:var(--pink);">
+            ⚠️ No se pudo cargar el reproductor<br>
+            <a href="https://open.spotify.com/playlist/1SMz2n4wzDQyf3aEELihYl" 
+               target="_blank" 
+               style="color:var(--pink);text-decoration:underline;margin-top:1rem;display:inline-block;">
+              Abrir en Spotify →
+            </a>
+          </div>
+        `;
+      }
+    }
+  }
+
+  // Procesar cola de reproducción pendiente
+  function processPlayQueue() {
+    if (playQueue.length > 0 && spotifyController && playerFullyLoaded) {
+      console.log(`🎵 Procesando ${playQueue.length} solicitudes de reproducción pendientes`);
+      
+      const attempts = playQueue.length;
+      playQueue.length = 0; // Limpiar cola
+      
+      // Intentar reproducir con varios reintentos
+      let retryCount = 0;
+      const maxRetries = 3;
+      
+      const attemptPlay = () => {
+        try {
+          spotifyController.play();
+          console.log('✅ Música iniciada exitosamente');
+          showToast('🎶 ¡Música activada! Disfruta BLACKPINK 🎶');
+        } catch (error) {
+          console.warn(`⚠️ Intento ${retryCount + 1} fallido:`, error);
+          retryCount++;
+          
+          if (retryCount < maxRetries) {
+            setTimeout(attemptPlay, 800);
+          } else {
+            console.log('ℹ️ Reproducción manual requerida');
+            showToast('🔊 Haz clic en ▶ en el reproductor para iniciar', true);
+          }
+        }
+      };
+      
+      // Pequeña demora para asegurar que todo está listo
+      setTimeout(attemptPlay, 300);
+    }
+  }
+
+  // Función para solicitar reproducción
+  function requestPlay() {
+    if (spotifyController && playerFullyLoaded) {
+      console.log('🎵 Reproduciendo inmediatamente...');
+      try {
+        spotifyController.play();
+        showToast('🎶 ¡Música activada!');
+      } catch (error) {
+        console.warn('⚠️ Error al reproducir:', error);
+        showToast('🔊 Haz clic en ▶ en el reproductor', true);
+      }
+    } else {
+      console.log('⏳ Añadiendo reproducción a la cola...');
+      playQueue.push(Date.now());
+      
+      if (!playerReady) {
+        showToast('🎵 Cargando reproductor, espera un momento...');
+      } else if (!playerFullyLoaded) {
+        showToast('🎵 Preparando música...');
+      }
+    }
+  }
+
+  // Iniciar carga del reproductor inmediatamente
+  initSpotifyPlayer();
+
+  // Botón "Descubrir su historia" - MEJORADO
   const btnHistoria = document.getElementById('btnDescubrirHistoria');
   if (btnHistoria) {
     btnHistoria.addEventListener('click', (e) => {
       e.preventDefault();
-      tryToPlayMusic();
+      console.log('🎯 Click en "Descubrir su historia"');
       
+      // Solicitar reproducción
+      requestPlay();
+      
+      // Scroll a historia
       setTimeout(() => {
         const historiaSection = document.getElementById('historia');
         if (historiaSection) {
           historiaSection.scrollIntoView({ behavior: 'smooth' });
         }
-      }, 150);
+      }, 200);
     });
   }
 
-  // Clic global como respaldo
-  let globalClickRegistered = false;
-  document.body.addEventListener('click', () => {
-    if (!userHasInteracted && !globalClickRegistered) {
-      globalClickRegistered = true;
-      userHasInteracted = true;
-      if (spotifyController && playerReady) {
+  // Fallback: cualquier click después de 2 segundos intenta reproducir
+  let fallbackActivated = false;
+  setTimeout(() => {
+    document.body.addEventListener('click', () => {
+      if (!fallbackActivated && spotifyController && playerFullyLoaded) {
+        fallbackActivated = true;
         try {
           spotifyController.play();
-        } catch(e) {}
+          console.log('✅ Reproducción activada por fallback');
+        } catch (e) {
+          console.log('ℹ️ Fallback no pudo reproducir:', e);
+        }
       }
-    }
-  });
+    }, { once: false });
+  }, 2000);
+
+}); // ← FIN DEL DOMContentLoaded
